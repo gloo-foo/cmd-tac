@@ -10,8 +10,11 @@ import (
 	command "github.com/gloo-foo/cmd-tac"
 )
 
+// Option is one setting of [Tac].
+type Option = command.Option
+
 // Tac re-exports the constructor: it reverses the order of input lines.
-func Tac(opts ...any) gloo.Command[[]byte, []byte] { return command.Tac(opts...) }
+func Tac(options ...Option) gloo.Command[[]byte, []byte] { return command.Tac(options...) }
 
 // Sep re-exports the custom-record-separator option (-s): input is split on the
 // given separator, the records are reversed, and each is emitted as its own line.
